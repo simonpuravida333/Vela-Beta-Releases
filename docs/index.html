@@ -174,6 +174,21 @@
 		right: 20px;
 	}
 
+	.screenshot-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px;
+		width: 100%;
+		margin-bottom: 30px;
+	}
+
+	.screenshot-grid img {
+		display: block;
+		width: 100%;
+		border: 3px solid white;
+		border-radius: 4px;
+	}
+
 	.clickable-screenshot {
 		cursor: pointer;
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -214,6 +229,7 @@
 		max-width: 90vw;
 		max-height: 90vh;
 		object-fit: contain;
+		cursor: pointer;
 	}
 
 	@media (max-width: 768px) {
@@ -773,14 +789,11 @@
 		<img src="images/Screenshot Beta 2.png" style="display:block; width:100%; border: 3px solid white; border-radius: 4px; margin-bottom: 30px;">
 	</figure>
 	-->
-	<figure style="margin-bottom: 30px;">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 3c.png" style="display:block; width:100%; border: 3px solid white; border-radius: 4px; margin-bottom: 30px;">
-	</figure>
-	<figure style="margin-bottom: 30px;">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 3.png" style="display:block; width:100%; border: 3px solid white; border-radius: 4px; margin-bottom: 30px;">
-	</figure>
-	<figure style="margin-bottom: 30px;">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 3b.png" style="display:block; width:100%; border: 3px solid white; border-radius: 4px; margin-bottom: 30px;">
+	<figure class="screenshot-grid">
+		<img class="clickable-screenshot" src="images/Screenshot Beta 2.png" alt="Screenshot Beta 2">
+		<img class="clickable-screenshot" src="images/Screenshot Beta 3.png" alt="Screenshot Beta 3">
+		<img class="clickable-screenshot" src="images/Screenshot Beta 6.png" alt="Screenshot Beta 6">
+		<img class="clickable-screenshot" src="images/Screenshot Beta 5.png" alt="Screenshot Beta 5">
 	</figure>
 
 	<figure style="margin-bottom: 0px;">
@@ -795,7 +808,8 @@
 
 	<p>
 		Limited functional scope - focus is on writing experience.
-		<br><span style="color: rgb(255, 220, 124);">Just unzip the folder and you're good to go. Windows may give a security warning, because it's not (yet) an officially published application.</span>
+		<br>Simple world visuals - 1.0 will have a beautiful anime worlds.
+		<br><span style="color: rgb(255, 220, 124);">Just unzip the folder and you're good to go.<br><i>Windows may give a security warning as this is no official publication.</i></span>
 		<br> <span style="color: rgb(255, 193, 224); font-size: 28px;">In Vela, <strong>hold 'H' (Help)</strong> for guidance.</span>
 	</p>
 
@@ -812,7 +826,6 @@
 		<!--<p class="platform-note">Beta 2 | May 16th 2026</p>-->
 		<ul>
 			<li>New autumn and winter themes.</li>
-			<li>New features and amenities.</li>
 			<li>New Asian scripts support with word recognition for non-space-separated scripts.</li>
 		</ul>
 
@@ -839,13 +852,13 @@
 	<ul>
 		<li>Vela invites you to stay in a natural environment</li>
 		<li>...with infinite sky</li>
-		<li>...where you can create the constellations of your mind.</li>
+		<li>...to create the constellations of your mind.</li>
 	</ul>
 
 	<h4>Who is it for?</h4>
 
 	<ul>
-		<li>Anyone writing prose.</li>
+		<li>Anyone writing.</li>
 		<li>Any kind of ideation, development, composition … of words.</li>
 	</ul>
 
@@ -853,13 +866,13 @@
 
 	<ul>
 		<li>Place stars into the sky.</li>
-		<li>Attach text areas to stars and start your writing journey.</li>
+		<li>Attach text areas to stars and start your creation journey.</li>
 	</ul>
 
 	<h4>What will mature Vela look like?</h4>
 
 	<ul>
-		<li>You are interested in where Vela is meant to go?</li>
+		<li>You want to know where Vela is going?</li>
 		<li>Get in touch to see pitches about Vela's future: <span style="color: rgb(255, 193, 224);">velacreativity@gmail.com</li>
 	</ul>
 
@@ -907,7 +920,9 @@
 <div id="screenshotModal" class="screenshot-modal">
 	<div class="screenshot-modal-content">
 		<span class="screenshot-modal-close">&times;</span>
+		<span class="modal-arrow left">&lt;</span>
 		<img id="screenshotImage" src="" alt="">
+		<span class="modal-arrow right">&gt;</span>
 	</div>
 </div>
 
@@ -1072,13 +1087,49 @@
 	const screenshotImage = document.getElementById('screenshotImage');
 	const screenshotModalClose = document.querySelector('.screenshot-modal-close');
 	const screenshotImages = document.querySelectorAll('.clickable-screenshot');
+	const screenshotLeftArrow = document.querySelector('#screenshotModal .modal-arrow.left');
+	const screenshotRightArrow = document.querySelector('#screenshotModal .modal-arrow.right');
+	let currentScreenshotIndex = 0;
 
-	screenshotImages.forEach(img => {
+	function showScreenshot(index) {
+		currentScreenshotIndex = (index + screenshotImages.length) % screenshotImages.length;
+		const img = screenshotImages[currentScreenshotIndex];
+		screenshotImage.src = img.src;
+		screenshotImage.alt = img.alt || '';
+	}
+
+	function nextScreenshot() {
+		showScreenshot(currentScreenshotIndex + 1);
+	}
+
+	function prevScreenshot() {
+		showScreenshot(currentScreenshotIndex - 1);
+	}
+
+	screenshotImages.forEach((img, index) => {
 		img.addEventListener('click', function() {
-			screenshotImage.src = this.src;
-			screenshotImage.alt = this.alt || '';
+			showScreenshot(index);
 			screenshotModal.classList.add('active');
 		});
+	});
+
+	screenshotLeftArrow.addEventListener('click', function(event) {
+		event.stopPropagation();
+		prevScreenshot();
+	});
+	screenshotRightArrow.addEventListener('click', function(event) {
+		event.stopPropagation();
+		nextScreenshot();
+	});
+
+	screenshotImage.addEventListener('click', function(event) {
+		event.stopPropagation();
+		const rect = screenshotImage.getBoundingClientRect();
+		if (event.clientX - rect.left < rect.width / 2) {
+			prevScreenshot();
+		} else {
+			nextScreenshot();
+		}
 	});
 
 	screenshotModalClose.addEventListener('click', function() {
@@ -1100,8 +1151,14 @@
 	});
 
 	document.addEventListener('keydown', function(event) {
-		if (event.key === 'Escape' && screenshotModal.classList.contains('active')) {
-			screenshotModal.classList.remove('active');
+		if (screenshotModal.classList.contains('active')) {
+			if (event.key === 'Escape') {
+				screenshotModal.classList.remove('active');
+			} else if (event.key === 'ArrowLeft') {
+				prevScreenshot();
+			} else if (event.key === 'ArrowRight') {
+				nextScreenshot();
+			}
 		}
 	});
 </script>

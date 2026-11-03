@@ -26,7 +26,7 @@
 		/* background: linear-gradient(to bottom, rgb(145, 90, 145) 0%, rgb(60, 60, 100) 100%); */
 		/*background: rgb(42,169,208);*/
 		/*background: rgb(72,118,135);*/
-		background: rgb(57,122,145);
+		background: rgb(40, 86, 102);
 		/*background: rgb(128, 204, 230);*/
 		background-attachment: fixed;
 		min-height: 100vh;
@@ -78,74 +78,25 @@
 		box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
 	}
 
-	.modal {
-		display: none;
-		position: fixed;
-		z-index: 2000;
-		left: 0;
-		top: 0;
-		width: 100%;
-		height: 100%;
-		background-color: rgba(0, 0, 0, 0.9);
-		align-items: center;
-		justify-content: center;
+	.script-gallery {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 16px;
+		margin: 24px 0;
 	}
 
-	.modal.active {
-		display: flex;
-	}
-
-	.modal-content {
-		position: relative;
-		max-width: 90vw;
-		max-height: 90vh;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.modal img {
-		max-width: 100%;
-		max-height: 90vh;
-		object-fit: contain;
-	}
-
-	@media (max-width: 768px) {
-		.modal-content {
-			max-width: 95vw;
-			max-height: 85vh;
+	@media (max-width: 600px) {
+		.script-gallery {
+			display: flex;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			-webkit-overflow-scrolling: touch;
 		}
 
-		.modal img {
-			max-height: 85vh;
+		.script-gallery img {
+			flex: 0 0 72%;
+			scroll-snap-align: start;
 		}
-
-		.modal-arrow {
-			font-size: 70px;
-			padding: 8px 12px;
-		}
-
-		.modal-close {
-			font-size: 60px;
-			top: 15px;
-			right: 20px;
-		}
-	}
-
-	.modal-close {
-		position: absolute;
-		top: 20px;
-		right: 40px;
-		color: white;
-		font-size: 80px;
-		font-weight: bold;
-		cursor: pointer;
-		z-index: 2001;
-		line-height: 1;
-	}
-
-	.modal-close:hover {
-		color: #ccc;
 	}
 
 	.modal-arrow {
@@ -241,12 +192,6 @@
 			max-width: 95vw;
 			max-height: 85vh;
 		}
-
-		.screenshot-modal-close {
-			font-size: 60px;
-			top: 15px;
-			right: 20px;
-		}
 	}
 
 	.screenshot-modal-close {
@@ -263,6 +208,43 @@
 
 	.screenshot-modal-close:hover {
 		color: #ccc;
+	}
+
+	.screenshot-stack {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.screenshot-label {
+		color: white;
+		margin: 0 0 12px 0;
+		font-size: 40px;
+	}
+
+	@media (max-width: 768px) {
+		.screenshot-modal-close {
+			font-size: 60px;
+			top: 15px;
+			right: 20px;
+		}
+
+		.modal-arrow {
+			font-size: 60px;
+			padding: 8px 12px;
+		}
+
+		.modal-arrow.left {
+			left: 10px;
+		}
+
+		.modal-arrow.right {
+			right: 10px;
+		}
+
+		.screenshot-label {
+			font-size: 18px;
+		}
 	}
 
 	.column-element {
@@ -306,6 +288,20 @@
 		border: none;
 	}
 
+	h3, h4 {
+		margin-top: 40px;
+		font-weight: 400;
+	}
+	h3 {
+		font-size: 42px;
+		line-height: 0.6;
+		margin-bottom: 20px;
+	}
+	h4 {
+		margin-bottom: 0px;
+		font-size: 26px;
+	}
+
 	@media (max-width: 768px) {
 		body {
 			padding: 0 0 180px 0;
@@ -320,17 +316,6 @@
 			margin-bottom: 15px;
 		}
 
-		.modal-arrow {
-			font-size: 36px;
-			padding: 8px 12px;
-		}
-
-		.modal-close {
-			font-size: 32px;
-			top: 15px;
-			right: 20px;
-		}
-
 		.download-buttons {
 			flex-direction: column;
 			gap: 6px;
@@ -342,11 +327,13 @@
 		}
 
 		h3 {
-			font-size: 32px;
+			font-size: 28px;
+			line-height: 1.45;
 		}
 
 		h4 {
 			font-size: 22px;
+			line-height: 1.25;
 		}
 	}
 
@@ -367,20 +354,26 @@
 		}
 
 		h3 {
-			font-size: 28px;
-			line-height: 0.8;
+			font-size: 24px;
+			line-height: 1.45;
 			margin-top: 30px;
 			margin-bottom: 15px;
 		}
 
 		h4 {
 			font-size: 18px;
+			line-height: 1.25;
 			margin-top: 25px;
 			margin-bottom: 0px;
 		}
 
+		.mobile-tight-line {
+			line-height: 1.2;
+		}
+
 		.version-tag {
 			font-size: 18px;
+			line-height: 1.25;
 		}
 
 		.download-box {
@@ -430,25 +423,6 @@
 			border-left-width: 12px;
 		}
 
-		.modal-arrow {
-			font-size: 28px;
-			padding: 6px 10px;
-		}
-
-		.modal-arrow.left {
-			left: 10px;
-		}
-
-		.modal-arrow.right {
-			right: 10px;
-		}
-
-		.modal-close {
-			font-size: 48px;
-			top: 12px;
-			right: 15px;
-		}
-
 		.video-wrapper {
 			margin-bottom: 20px;
 		}
@@ -457,15 +431,6 @@
 			margin-top: 30px;
 			margin-bottom: 30px;
 			height: 2px;
-		}
-
-		.modal-content {
-			max-width: 95vw;
-			max-height: 85vh;
-		}
-
-		.modal img {
-			max-height: 85vh;
 		}
 
 		.gallery-img {
@@ -496,13 +461,15 @@
 		}
 
 		h3 {
-			font-size: 24px;
+			font-size: 22px;
+			line-height: 1.45;
 			margin-top: 25px;
 			margin-bottom: 12px;
 		}
 
 		h4 {
 			font-size: 16px;
+			line-height: 1.25;
 			margin-top: 20px;
 		}
 
@@ -527,17 +494,6 @@
 		.beta-notice {
 			font-size: 14px;
 			padding: 6px 10px;
-		}
-
-		.modal-arrow {
-			font-size: 22px;
-			padding: 5px 8px;
-		}
-
-		.modal-close {
-			font-size: 40px;
-			top: 10px;
-			right: 12px;
 		}
 
 		ul {
@@ -575,20 +531,6 @@
 	}
 	a:visited {
 		color: orange;
-	}
-
-	h3, h4 {
-		margin-top: 40px;
-		font-weight: 400;
-	}
-	h3 {
-		font-size: 42px;
-		line-height: 0.6;
-		margin-bottom: 20px;
-	}
-	h4 {
-		margin-bottom: 0px;
-		font-size: 26px;
 	}
 
 	ul {
@@ -753,6 +695,10 @@
 		p[style*="font-size: 28px"] {
 			font-size: 20px !important;
 		}
+
+		.mobile-tight-line {
+			font-size: 20px !important;
+		}
 	}
 
 	@media (max-width: 400px) {
@@ -765,6 +711,10 @@
 		}
 
 		p[style*="font-size: 28px"] {
+			font-size: 16px !important;
+		}
+
+		.mobile-tight-line {
 			font-size: 16px !important;
 		}
 	}
@@ -810,26 +760,27 @@
 		Limited functional scope - focus is on writing experience.
 		<br>Simple world visuals - v1.0 will have a beautiful anime world art.
 		<br><span style="color: rgb(255, 220, 124);">Just unzip the folder and you're good to go.<br><i>Windows may give a security warning as this is not an official publication.</i></span>
-		<br> <span style="color: rgb(255, 193, 224); font-size: 28px;">In Vela, <strong>hold 'H' (Help)</strong> for guidance.</span>
+		<br> <span class="mobile-tight-line" style="color: rgb(255, 193, 224); font-size: 28px;">In Vela, <strong>hold 'H' (Help)</strong> for guidance.</span>
 	</p>
 
 	<div class="download-box">
 		
 		<div class="download-buttons">
 			<!--<a class="download-button" href="https://github.com/simonpuravida333/Vela-Beta-Releases/releases/download/Beta-2-May-16th-2026/Vela.app.zip">Mac</a>-->
-			<a class="download-button" href="https://github.com/simonpuravida333/Vela-Beta-Releases/releases/download/Beta-4/Vela.zip">Windows 10 | 11</a>
+			<a class="download-button" href="https://github.com/simonpuravida333/Vela-Beta-Releases/releases/download/Beta-5/Vela.zip">Windows 10 | 11</a>
 			<span class="download-button disabled">MacOS<span class="tooltip">Will be supported in the early access phase</span></span>
 			<span class="download-button disabled">Linux<span class="tooltip">Will be supported in the early access phase</span></span>
 		</div>
 		
-		<div class="version-tag">VELA Beta 4 | Oct 20th 2026</div>
-		<!--<p class="platform-note">Beta 2 | May 16th 2026</p>-->
+		<div class="version-tag">VELA Beta 5 | Nov 3rd 2026</div>
 		<ul>
 			<li>New autumn and winter themes.</li>
-			<li>New Asian scripts support with word recognition for non-space-separated scripts.</li>
+			<li>New <i>Twilight Shift</i> feature.</li>
+			<li>New Asian scripts support</li>
+			<li>... with word recognition for non-space-separated scripts.</li>
 		</ul>
 
-		<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 24px 0;" class="gallery-grid-2">
+	<div class="script-gallery">
 			<img class="gallery-img" src="images/JP-cropped.png" alt="Japanese script rendering" data-language="Japanese" style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">
 			<img class="gallery-img" src="images/SC-cropped.png" alt="Simplified Chinese script rendering" data-language="Simplified Chinese" style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">
 			<img class="gallery-img" src="images/TC-cropped.png" alt="Traditional Chinese script rendering" data-language="Traditional Chinese (Taiwanese)" style="width: 100%; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);">
@@ -896,206 +847,38 @@
 
 </div>
 
-<div id="imageModal" class="modal">
-	<div class="modal-content">
-		<span class="modal-close">&times;</span>
+<div id="screenshotModal" class="screenshot-modal">
+	<div class="screenshot-modal-content">
+		<span class="screenshot-modal-close">&times;</span>
 		<span class="modal-arrow left">&lt;</span>
-		<div style="display: flex; flex-direction: column; align-items: center;">
-			<p id="modalLanguageLabel" style="color: white; margin: 0 0 12px 0; font-size: 20px;"></p>
-			<img id="modalImage" src="" alt="">
+		<div id="screenshotStack" class="screenshot-stack">
+			<p id="screenshotLabel" class="screenshot-label" hidden></p>
+			<img id="screenshotImage" src="" alt="">
 		</div>
 		<span class="modal-arrow right">&gt;</span>
 	</div>
 </div>
 
-<div id="imageModal2" class="modal">
-	<div class="modal-content">
-		<span class="modal-close">&times;</span>
-		<span class="modal-arrow left">&lt;</span>
-		<img id="modalImage2" src="" alt="">
-		<span class="modal-arrow right">&gt;</span>
-	</div>
-</div>
-
-<div id="screenshotModal" class="screenshot-modal">
-	<div class="screenshot-modal-content">
-		<span class="screenshot-modal-close">&times;</span>
-		<span class="modal-arrow left">&lt;</span>
-		<img id="screenshotImage" src="" alt="">
-		<span class="modal-arrow right">&gt;</span>
-	</div>
-</div>
-
 <script>
-	// First gallery (IME/Script rendering)
-	const modal = document.getElementById('imageModal');
-	const modalImage = document.getElementById('modalImage');
-	const modalLanguageLabel = document.getElementById('modalLanguageLabel');
-	const modalClose = document.querySelector('#imageModal .modal-close');
-	const galleryImages = document.querySelectorAll('.gallery-img');
-	const leftArrow = document.querySelector('#imageModal .modal-arrow.left');
-	const rightArrow = document.querySelector('#imageModal .modal-arrow.right');
-	
-	let currentImageIndex = 0;
-	const imageArray = Array.from(galleryImages).map(img => ({
-		src: img.src,
-		alt: img.alt,
-		language: img.getAttribute('data-language')
-	}));
-
-	function showImage(index) {
-		if (index >= 0 && index < imageArray.length) {
-			currentImageIndex = index;
-			modalImage.src = imageArray[index].src;
-			modalImage.alt = imageArray[index].alt;
-			modalLanguageLabel.textContent = imageArray[index].language;
-		}
-	}
-
-	function nextImage() {
-		showImage((currentImageIndex + 1) % imageArray.length);
-	}
-
-	function prevImage() {
-		showImage((currentImageIndex - 1 + imageArray.length) % imageArray.length);
-	}
-
-	galleryImages.forEach((img, index) => {
-		img.addEventListener('click', function() {
-			currentImageIndex = index;
-			showImage(index);
-			modal.classList.add('active');
-		});
-	});
-
-	leftArrow.addEventListener('click', prevImage);
-	rightArrow.addEventListener('click', nextImage);
-
-	// Click on left or right half of image to navigate
-	modalImage.addEventListener('click', function(event) {
-		const rect = modalImage.getBoundingClientRect();
-		const clickX = event.clientX - rect.left;
-		const midpoint = rect.width / 2;
-		
-		if (clickX < midpoint) {
-			prevImage();
-		} else {
-			nextImage();
-		}
-	});
-
-	modalClose.addEventListener('click', function() {
-		modal.classList.remove('active');
-	});
-
-	modal.addEventListener('click', function(event) {
-		if (event.target === modal) {
-			modal.classList.remove('active');
-		}
-	});
-
-	document.addEventListener('keydown', function(event) {
-		if (modal.classList.contains('active')) {
-			if (event.key === 'Escape') {
-				modal.classList.remove('active');
-			} else if (event.key === 'ArrowLeft') {
-				prevImage();
-			} else if (event.key === 'ArrowRight') {
-				nextImage();
-			}
-		}
-	});
-
-	// Second gallery (Pitch Glimpse)
-	const modal2 = document.getElementById('imageModal2');
-	const modalImage2 = document.getElementById('modalImage2');
-	const modalClose2 = document.querySelector('#imageModal2 .modal-close');
-	const galleryImages2 = document.querySelectorAll('.gallery-img-2');
-	const leftArrow2 = document.querySelector('#imageModal2 .modal-arrow.left');
-	const rightArrow2 = document.querySelector('#imageModal2 .modal-arrow.right');
-	
-	let currentImageIndex2 = 0;
-	const imageArray2 = Array.from(galleryImages2).map(img => ({
-		src: img.src,
-		alt: img.alt
-	}));
-
-	function showImage2(index) {
-		if (index >= 0 && index < imageArray2.length) {
-			currentImageIndex2 = index;
-			modalImage2.src = imageArray2[index].src;
-			modalImage2.alt = imageArray2[index].alt;
-		}
-	}
-
-	function nextImage2() {
-		showImage2((currentImageIndex2 + 1) % imageArray2.length);
-	}
-
-	function prevImage2() {
-		showImage2((currentImageIndex2 - 1 + imageArray2.length) % imageArray2.length);
-	}
-
-	galleryImages2.forEach((img, index) => {
-		img.addEventListener('click', function() {
-			currentImageIndex2 = index;
-			showImage2(index);
-			modal2.classList.add('active');
-		});
-	});
-
-	leftArrow2.addEventListener('click', prevImage2);
-	rightArrow2.addEventListener('click', nextImage2);
-
-	// Click on left or right half of image to navigate
-	modalImage2.addEventListener('click', function(event) {
-		const rect = modalImage2.getBoundingClientRect();
-		const clickX = event.clientX - rect.left;
-		const midpoint = rect.width / 2;
-		
-		if (clickX < midpoint) {
-			prevImage2();
-		} else {
-			nextImage2();
-		}
-	});
-
-	modalClose2.addEventListener('click', function() {
-		modal2.classList.remove('active');
-	});
-
-	modal2.addEventListener('click', function(event) {
-		if (event.target === modal2) {
-			modal2.classList.remove('active');
-		}
-	});
-
-	document.addEventListener('keydown', function(event) {
-		if (modal2.classList.contains('active')) {
-			if (event.key === 'Escape') {
-				modal2.classList.remove('active');
-			} else if (event.key === 'ArrowLeft') {
-				prevImage2();
-			} else if (event.key === 'ArrowRight') {
-				nextImage2();
-			}
-		}
-	});
-
-	// Screenshot modal functionality
+	// Preview modal shared by all image galleries
 	const screenshotModal = document.getElementById('screenshotModal');
 	const screenshotImage = document.getElementById('screenshotImage');
+	const screenshotStack = document.getElementById('screenshotStack');
+	const screenshotLabel = document.getElementById('screenshotLabel');
 	const screenshotModalClose = document.querySelector('.screenshot-modal-close');
-	const screenshotImages = document.querySelectorAll('.clickable-screenshot');
+	const previewImages = document.querySelectorAll('.clickable-screenshot, .gallery-img, .gallery-img-2');
 	const screenshotLeftArrow = document.querySelector('#screenshotModal .modal-arrow.left');
 	const screenshotRightArrow = document.querySelector('#screenshotModal .modal-arrow.right');
+	let currentGallery = [];
 	let currentScreenshotIndex = 0;
 
 	function showScreenshot(index) {
-		currentScreenshotIndex = (index + screenshotImages.length) % screenshotImages.length;
-		const img = screenshotImages[currentScreenshotIndex];
+		currentScreenshotIndex = (index + currentGallery.length) % currentGallery.length;
+		const img = currentGallery[currentScreenshotIndex];
 		screenshotImage.src = img.src;
 		screenshotImage.alt = img.alt || '';
+		screenshotLabel.textContent = img.dataset.language || '';
+		screenshotLabel.hidden = !img.dataset.language;
 	}
 
 	function nextScreenshot() {
@@ -1106,9 +889,10 @@
 		showScreenshot(currentScreenshotIndex - 1);
 	}
 
-	screenshotImages.forEach((img, index) => {
+	previewImages.forEach(img => {
 		img.addEventListener('click', function() {
-			showScreenshot(index);
+			currentGallery = Array.from(img.parentElement.children).filter(el => el.tagName === 'IMG');
+			showScreenshot(currentGallery.indexOf(img));
 			screenshotModal.classList.add('active');
 		});
 	});
@@ -1132,19 +916,36 @@
 		}
 	});
 
+	let touchStartX = null;
+	screenshotModal.addEventListener('touchstart', function(event) {
+		touchStartX = event.touches[0].clientX;
+	}, { passive: true });
+	screenshotModal.addEventListener('touchend', function(event) {
+		if (touchStartX === null) return;
+		const deltaX = event.changedTouches[0].clientX - touchStartX;
+		touchStartX = null;
+		if (Math.abs(deltaX) > 50) {
+			if (deltaX < 0) {
+				nextScreenshot();
+			} else {
+				prevScreenshot();
+			}
+		}
+	}, { passive: true });
+
 	screenshotModalClose.addEventListener('click', function() {
 		screenshotModal.classList.remove('active');
 	});
 
 	screenshotModal.addEventListener('click', function(event) {
 		// Close if clicking outside the image bounds
-		const rect = screenshotImage.getBoundingClientRect();
+		const rect = screenshotStack.getBoundingClientRect();
 		const clickX = event.clientX;
 		const clickY = event.clientY;
-		
+
 		const clickedOnImage = clickX >= rect.left && clickX <= rect.right &&
 		                       clickY >= rect.top && clickY <= rect.bottom;
-		
+
 		if (!clickedOnImage) {
 			screenshotModal.classList.remove('active');
 		}

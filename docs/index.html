@@ -740,10 +740,10 @@
 	</figure>
 	-->
 	<figure class="screenshot-grid">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 2.png" alt="Screenshot Beta 2">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 3.png" alt="Screenshot Beta 3">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 6.png" alt="Screenshot Beta 6">
-		<img class="clickable-screenshot" src="images/Screenshot Beta 5.png" alt="Screenshot Beta 5">
+		<img class="clickable-screenshot" data-gallery="beta" src="images/Screenshot Beta 2.png" alt="Screenshot Beta 2">
+		<img class="clickable-screenshot" data-gallery="beta" src="images/Screenshot Beta 3.png" alt="Screenshot Beta 3">
+		<img class="clickable-screenshot" data-gallery="beta" src="images/Screenshot Beta 6.png" alt="Screenshot Beta 6">
+		<img class="clickable-screenshot" data-gallery="beta" src="images/Screenshot Beta 5.png" alt="Screenshot Beta 5">
 	</figure>
 
 	<figure style="margin-bottom: 0px;">
@@ -778,6 +778,7 @@
 			<li>New <i>Memory Stone</i> feature.</li>
 			<li>New <i>Twilight Shift</i> feature.</li>
 			<li>New Asian scripts support: Japanese, Simplified Chinese, Traditional Chinese, Cantonese, Korean, Thai</li>
+			<li><b>New <i>Christmas</i> theme.</b></li>
 		</ul>
 	<!--
 	<div class="script-gallery">
@@ -791,6 +792,12 @@
 	-->
 
 	</div>
+
+	<figure style="margin-bottom: 0px;">
+		<div class="video-wrapper">
+			<img class="clickable-screenshot" data-gallery="beta" src="images/Screenshot Christmas Update.png" alt="Screenshot Christmas Update" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+		</div>
+	</figure>
 
 	<hr>
 
@@ -892,7 +899,9 @@
 
 	previewImages.forEach(img => {
 		img.addEventListener('click', function() {
-			currentGallery = Array.from(img.parentElement.children).filter(el => el.tagName === 'IMG');
+			currentGallery = img.dataset.gallery
+				? Array.from(document.querySelectorAll(`img[data-gallery="${img.dataset.gallery}"]`))
+				: Array.from(img.parentElement.children).filter(el => el.tagName === 'IMG');
 			showScreenshot(currentGallery.indexOf(img));
 			screenshotModal.classList.add('active');
 		});
